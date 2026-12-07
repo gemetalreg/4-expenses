@@ -1,7 +1,7 @@
 import sys
 
 
-s = input("Rub and cop: ")
+s = input()
 
 parts = s.lower().split()
 
@@ -12,12 +12,12 @@ if len(parts) == 2:
         print("Некорректный формат суммы")
         sys.exit()
 
-    if not rub.isnumeric():
+    if not rub.isdecimal():
         print("Некорректный формат суммы")
         sys.exit()
 
     rub_num = int(rub)
-    print(f"{rub_num:.2f}")
+    print(f"{rub_num:.2f} ₽")
 
 elif len(parts) == 4:
     rub, r, cop, c = parts
@@ -26,7 +26,7 @@ elif len(parts) == 4:
         print("Некорректный формат суммы")
         sys.exit()
 
-    if not rub.isnumeric():
+    if not rub.isdecimal():
         print("Некорректный формат суммы")
         sys.exit()
 
@@ -36,7 +36,7 @@ elif len(parts) == 4:
         print("Некорректный формат суммы")
         sys.exit()
 
-    if not cop.isnumeric():
+    if not cop.isdecimal():
         print("Некорректный формат суммы")
         sys.exit()
 
