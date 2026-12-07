@@ -1,5 +1,3 @@
-import sys
-
 expenses = []
 
 while True:
@@ -13,7 +11,8 @@ while True:
     choice = input("Выберите действие (1-5): ").strip()
 
     if choice == "5":
-        sys.exit()
+        print("До свидания!")
+        break
 
 
 
