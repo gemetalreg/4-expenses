@@ -25,7 +25,7 @@ if len(parts) == 2:
 elif len(parts) == 4:
     rub, r, cop, c = parts
 
-    if r not in "RUB_WORDS":
+    if r not in RUB_WORDS:
         print("Некорректный формат суммы")
         sys.exit()
 
