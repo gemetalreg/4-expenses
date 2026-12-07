@@ -1,51 +1,68 @@
 import sys
 
-RUB_WORDS = {"руб", "р", "рубль", "рубля", "рублей"}
-COP_WORDS = {"коп", "к", "копейка", "копейки", "копеек"}
+expenses = []
 
-s = input()
+while True:
+    print("\n--- Меню управления расходами ---")
+    print("1. Добавить расход")
+    print("2. Показать все расходы")
+    print("3. Показать сумму расходов и статистику")
+    print("4. Удалить расход")
+    print("5. Выход")
 
-parts = s.lower().split()
+    choice = input("Выберите действие (1-5): ").strip()
 
-if len(parts) == 2:
-    rub, r = parts
-
-    if r not in RUB_WORDS:
-        print("Некорректный формат суммы")
+    if choice == "5":
         sys.exit()
 
-    if not rub.isdecimal():
-        print("Некорректный формат суммы")
-        sys.exit()
 
-    rub_num = int(rub)
-    cop_num = 0
-    print(f"{rub_num}.{cop_num:02d} ₽")
 
-elif len(parts) == 4:
-    rub, r, cop, c = parts
+# RUB_WORDS = {"руб", "р", "рубль", "рубля", "рублей"}
+# COP_WORDS = {"коп", "к", "копейка", "копейки", "копеек"}
 
-    if r not in RUB_WORDS:
-        print("Некорректный формат суммы")
-        sys.exit()
+# s = input()
 
-    if not rub.isdecimal():
-        print("Некорректный формат суммы")
-        sys.exit()
+# parts = s.lower().split()
 
-    rub_num = int(rub)
+# if len(parts) == 2:
+#     rub, r = parts
 
-    if c not in COP_WORDS:
-        print("Некорректный формат суммы")
-        sys.exit()
+#     if r not in RUB_WORDS:
+#         print("Некорректный формат суммы")
+#         sys.exit()
 
-    if not cop.isdecimal() or int(cop) > 99:
-        print("Некорректный формат суммы")
-        sys.exit()
+#     if not rub.isdecimal():
+#         print("Некорректный формат суммы")
+#         sys.exit()
 
-    cop_num = int(cop) 
+#     rub_num = int(rub)
+#     cop_num = 0
+#     print(f"{rub_num}.{cop_num:02d} ₽")
 
-    print(f"{rub_num}.{cop_num:02d} ₽")
-else:
-    print("Некорректный формат суммы")
-    sys.exit()
+# elif len(parts) == 4:
+#     rub, r, cop, c = parts
+
+#     if r not in RUB_WORDS:
+#         print("Некорректный формат суммы")
+#         sys.exit()
+
+#     if not rub.isdecimal():
+#         print("Некорректный формат суммы")
+#         sys.exit()
+
+#     rub_num = int(rub)
+
+#     if c not in COP_WORDS:
+#         print("Некорректный формат суммы")
+#         sys.exit()
+
+#     if not cop.isdecimal() or int(cop) > 99:
+#         print("Некорректный формат суммы")
+#         sys.exit()
+
+#     cop_num = int(cop) 
+
+#     print(f"{rub_num}.{cop_num:02d} ₽")
+# else:
+#     print("Некорректный формат суммы")
+#     sys.exit()
