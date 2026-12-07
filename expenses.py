@@ -1,10 +1,33 @@
-expenses = [123, 78, 45, 90, 54, 768, 45]
+import sys
 
-_sum = sum(expenses)
-avg = _sum / len(expenses)
-_min = min(expenses)
-_max = max(expenses)
 
-expenses_stat = (_min, _max, _sum)
+s = input("Rub and cop: ")
 
-print(expenses_stat)
+rub, r, cop, c = s.split()
+
+if r != "руб":
+    print("Некорректный формат суммы")
+    sys.exit()
+
+if not rub.isnumeric():
+    print("Некорректный формат суммы")
+    sys.exit()
+
+rub_num = int(rub)
+
+if not c:
+    print(f"{rub_num:.2f}")
+
+if c != "коп":
+    print("Некорректный формат суммы")
+    sys.exit()
+
+if not cop.isnumeric():
+    print("Некорректный формат суммы")
+    sys.exit()
+
+cop_num = int(cop) 
+
+_sum = rub_num + (cop_num / 100)
+
+print(f"{_sum:.2f}")
