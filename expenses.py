@@ -1,5 +1,7 @@
 import sys
 
+RUB_WORDS = {"руб", "р", "рубль", "рубля", "рублей"}
+COP_WORDS = {"коп", "к", "копейка", "копейки", "копеек"}
 
 s = input()
 
@@ -8,7 +10,7 @@ parts = s.lower().split()
 if len(parts) == 2:
     rub, r = parts
 
-    if r != "руб":
+    if r not in RUB_WORDS:
         print("Некорректный формат суммы")
         sys.exit()
 
@@ -17,12 +19,13 @@ if len(parts) == 2:
         sys.exit()
 
     rub_num = int(rub)
-    print(f"{rub_num:.2f} ₽")
+    cop_num = 0
+    print(f"{rub_num}.{cop_num:02d} ₽")
 
 elif len(parts) == 4:
     rub, r, cop, c = parts
 
-    if r != "руб":
+    if r not in "RUB_WORDS":
         print("Некорректный формат суммы")
         sys.exit()
 
@@ -32,19 +35,17 @@ elif len(parts) == 4:
 
     rub_num = int(rub)
 
-    if c != "коп":
+    if c not in COP_WORDS:
         print("Некорректный формат суммы")
         sys.exit()
 
-    if not cop.isdecimal():
+    if not cop.isdecimal() or int(cop) > 99:
         print("Некорректный формат суммы")
         sys.exit()
 
     cop_num = int(cop) 
 
-    _sum = rub_num + (cop_num / 100)
-
-    print(f"{_sum:.2f} ₽")
+    print(f"{rub_num}.{cop_num:02d} ₽")
 else:
     print("Некорректный формат суммы")
     sys.exit()
