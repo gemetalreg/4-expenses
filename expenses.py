@@ -37,7 +37,7 @@ def print_report(expenses: list[float]):
     if not expenses:
         print("Список расходов пока пуст.")
     else:
-        for i, expense in enumerate(expenses, start=1):
+        for i, expense in enumerate(expenses):
             print(f"{i}. {expense:>28.2f} руб.")
 
         print("-" * 35)
